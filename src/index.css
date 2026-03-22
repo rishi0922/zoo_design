@@ -57,6 +57,60 @@
     color: var(--color-neon-accent);
     text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
   }
+
+  /* Neon Background Blobs */
+  .neon-blob {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    z-index: -1;
+    pointer-events: none;
+    animation: float 20s infinite alternate ease-in-out;
+  }
+
+  .blob-cyan {
+    background: #00f0ff;
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+  }
+
+  .blob-purple {
+    background: #bc13fe;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: -5s;
+    width: 500px;
+    height: 500px;
+  }
+
+  .blob-blue {
+    background: #3d5afe;
+    top: 40%;
+    left: 30%;
+    animation-delay: -10s;
+    width: 300px;
+    height: 300px;
+    opacity: 0.1;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    33% {
+      transform: translate(100px, 50px) scale(1.1) rotate(120deg);
+    }
+    66% {
+      transform: translate(-50px, 100px) scale(0.9) rotate(240deg);
+    }
+    100% {
+      transform: translate(0, 0) scale(1) rotate(360deg);
+    }
+  }
   
   /* Custom scrollbar for glass theme */
   ::-webkit-scrollbar {
@@ -74,3 +128,4 @@
     background: rgba(255, 255, 255, 0.3);
   }
 }
+

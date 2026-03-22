@@ -52,8 +52,13 @@ function App() {
 
 
   return (
-    <div className="min-h-screen w-full flex flex-col p-4 md:p-8 gap-6 animate-fade-in bg-zinc-950">
-      <header className="flex items-center gap-3 mb-2">
+    <div className="min-h-screen w-full flex flex-col p-4 md:p-8 gap-6 animate-fade-in bg-zinc-950 relative overflow-hidden">
+      {/* Background Neon Blobs for Visual Interest */}
+      <div className="neon-blob blob-cyan"></div>
+      <div className="neon-blob blob-purple"></div>
+      <div className="neon-blob blob-blue"></div>
+
+      <header className="flex items-center gap-3 mb-2 z-10">
         <div className="p-2 glass-button rounded-xl">
           <Hexagon className="text-[var(--color-neon-accent)] h-8 w-8" />
         </div>

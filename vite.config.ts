@@ -8,4 +8,14 @@ export default defineConfig({
     tailwindcss(),
     react(),
   ],
+  server: {
+    proxy: {
+      '/zoo-api': {
+        target: 'https://api.zoo.dev',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/zoo-api/, '')
+      }
+    }
+  }
 })
+

@@ -23,7 +23,12 @@ function App() {
     setError(null);
 
     try {
-      const client = new Client(import.meta.env.VITE_ZOO_API_KEY);
+      // Use the Vite proxy during development to avoid CORS issues
+      const isDev = import.meta.env.DEV;
+      const client = new Client({
+        token: import.meta.env.VITE_ZOO_API_KEY,
+        baseUrl: isDev ? '/zoo-api' : 'https://api.zoo.dev'
+      });
       
       // The SDK uses a functional approach where the client is passed in the params
       const result = await ml.create_text_to_cad({
@@ -42,8 +47,13 @@ function App() {
          setError("Request sent, but no immediate output was returned. Check your Zoo dashboard.");
       }
     } catch (err: any) {
-      console.error("Zoo API Error:", err);
-      setError(err.message || "Failed to generate model. Check your API key and quota.");
+      console.error("Zoo API Error Object:", err);
+      // Check for fetch failures (likely CORS)
+      if (err instanceof TypeError && err.message === 'Failed to fetch') {
+        setError("Network Error: 'Failed to fetch'. This is usually a CORS issue or a blocked request. Check your browser console for details.");
+      } else {
+        setError(err.message || "Failed to generate model. Check your API key and quota.");
+      }
     } finally {
       setIsLoading(false);
     }
